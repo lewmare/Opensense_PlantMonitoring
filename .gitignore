@@ -1,14 +1,28 @@
-/firmware/refactoring/.vscode
-/firmware/refactoring/.pio
-/firmware/refactoring/platformio.ini
-/firmware/refactoring/include/secrets.h
+# PlatformIO build
+**/.pio/
 
+# VS Code
+**/.vscode/
 
-/firmware/original/.vscode
-/firmware/original/.pio
-/firmware/original/platformio.ini
-/firmware/original/include/secrets.h
+# Secrets
+**/secrets.h
+**/.env
+**/.env.*
+!**/.env.example
 
-/server/node_modules
-/server/.env
-/server/package-lock.json
+# Node.js
+**/node_modules/
+
+# Database
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/*.db-shm
+**/*.db-wal
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
