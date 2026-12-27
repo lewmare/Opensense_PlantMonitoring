@@ -1,0 +1,14 @@
+/Firmware/refactoring/.vscode
+/Firmware/refactoring/.pio
+/Firmware/refactoring/platformio.ini
+/Firmware/refactoring/include/secrets.h
+
+
+/Firmware/original/.vscode
+/Firmware/original/.pio
+/Firmware/original/platformio.ini
+/Firmware/original/include/secrets.h
+
+/server/node_modules
+/server/.env
+/server/package-lock.json
