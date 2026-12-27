@@ -2,4 +2,9 @@
 /Firmware/refactoring/.pio
 /Firmware/refactoring/platformio.ini
 /Firmware/refactoring/include/secrets.h
-/Firmware/refactoring/test
+
+
+/Firmware/original/.vscode
+/Firmware/original/.pio
+/Firmware/original/platformio.ini
+/Firmware/original/include/secrets.h
