@@ -49,7 +49,7 @@ const select = db.prepare(`
 db.exec(`
   CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value INTEGER NOT NULL);
   INSERT OR IGNORE INTO settings VALUES
-    ('threshold', 60), ('schedule_mode', 0), ('duration_s', 5),
+    ('threshold', 40), ('schedule_mode', 0), ('duration_s', 5),
     -- minutes since 00:00 WIB (420 = 07:00), -1 = unused
     ('t1', 420), ('t2', 1020), ('t3', -1);
 `);
