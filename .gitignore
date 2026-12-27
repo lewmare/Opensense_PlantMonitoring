@@ -1,5 +1,5 @@
-/Firmware/.vscode
-/Firmware/.pio
-/Firmware/platformio.ini
-/Firmware/include/secrets.h
-/Firmware/test
+/Firmware/refactoring/.vscode
+/Firmware/refactoring/.pio
+/Firmware/refactoring/platformio.ini
+/Firmware/refactoring/include/secrets.h
+/Firmware/refactoring/test
