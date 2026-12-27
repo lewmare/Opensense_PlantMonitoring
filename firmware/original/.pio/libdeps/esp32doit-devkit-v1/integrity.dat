@@ -1,0 +1,4 @@
+milesburton/DallasTemperature@^4.1.0
+nrf24/RF24@^1.6.2
+adafruit/Adafruit BMP280 Library@^3.0.0
+paulstoffregen/OneWire@^2.3.8
