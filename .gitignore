@@ -1,4 +1,5 @@
 /Firmware/.vscode
 /Firmware/.pio
-/Firmware/platform.ini
+/Firmware/platformio.ini
 /Firmware/include/secrets.h
+/Firmware/test
