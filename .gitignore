@@ -8,3 +8,7 @@
 /Firmware/original/.pio
 /Firmware/original/platformio.ini
 /Firmware/original/include/secrets.h
+
+/server/node_modules
+/server/.env
+/server/package-lock.json
