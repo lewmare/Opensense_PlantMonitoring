@@ -294,6 +294,10 @@
             <dt>Pump has run</dt>
             <dd id="pump">–</dd>
           </div>
+          <div>
+            <dt>Moisture sensor ADC</dt>
+            <dd id="moistureAdc">–</dd>
+          </div>
         </dl>
       </div>
       <h2>Pump settings</h2>
@@ -315,13 +319,28 @@
           >Run for (seconds)
           <input id="duration_s" type="number" min="1" max="60"
         /></label>
+      </div>
+      <h2>Soil moisture calibration</h2>
+      <p>
+        Enter the raw ADC readings measured when the soil is dry and fully wet.
+        The ESP32 applies these values to calculate moisture percentage.
+      </p>
+      <div class="set">
+        <label
+          >Dry soil ADC
+          <input id="dry_adc" type="number" min="200" max="3900"
+        /></label>
+        <label
+          >Wet soil ADC
+          <input id="wet_adc" type="number" min="200" max="3900"
+        /></label>
         <input
           id="key"
           type="password"
           placeholder="API key"
           aria-label="API key"
         />
-        <button id="save">Save</button>
+        <button id="save">Save all settings</button>
         <span id="msg" role="status"></span>
       </div>
       <h2>Soil moisture, last 50 readings</h2>
@@ -339,6 +358,7 @@
             <tr>
               <th>Time</th>
               <th>Moisture</th>
+              <th>Moisture ADC</th>
               <th>Soil temp</th>
               <th>Air temp</th>
               <th>Pump</th>
@@ -351,7 +371,13 @@
     <script>
       const $ = (id) => document.getElementById(id);
       const show = (v, unit, d = 1) => (v === null ? "–" : v.toFixed(d) + unit);
-      const time = (r) => new Date(r.created_at.replace(" ", "T") + "Z");
+      const utcTime = (r) => new Date(r.created_at.replace(" ", "T") + "Z");
+      const timeWib = (r) =>
+        new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Jakarta",
+          dateStyle: "short",
+          timeStyle: "medium",
+        }).format(utcTime(r));
 
       function setStatus(text, off) {
         $("status").textContent = text;
@@ -372,7 +398,7 @@
         const res = await fetch("/api/pump-event");
         const event = await res.json();
         if (!event) return;
-        const text = `💧 Pump ran because of ${why(event.pump_reason)} (reported ${time(event).toLocaleString("en-GB")})`;
+        const text = `💧 Pump ran because of ${why(event.pump_reason)} (reported ${timeWib(event)})`;
         if ($("notice").textContent !== text) $("notice").textContent = text;
         $("notice").hidden = false;
       }
@@ -387,16 +413,17 @@
         const m = r.soil_moisture_percent;
         $("fill").style.height = (m ?? 0) + "%";
         $("moist").textContent = show(m, "%", 0);
+        $("moistureAdc").textContent = show(r.soil_moisture_adc, " ADC", 0);
         $("soil").textContent = show(r.soil_temperature_c, " °C");
         $("air").textContent = show(r.temperature_c, " °C");
         $("pres").textContent = show(r.pressure_hpa, " hPa");
         $("alt").textContent = show(r.altitude_m, " m", 0);
         $("pump").textContent = r.pump_active ? "Yes" : "No";
 
-        const old = Date.now() - time(r) > 60000;
+        const old = Date.now() - utcTime(r).getTime() > 60000;
         setStatus(
           (old ? "No new data since " : "Last reading ") +
-            time(r).toLocaleString("en-GB") +
+            timeWib(r) +
             (old ? ". Check the ESP32 and Wi-Fi." : ""),
           old,
         );
@@ -423,8 +450,9 @@
           ...data.slice(0, 10).map((d) => {
             const tr = document.createElement("tr");
             [
-              time(d).toLocaleTimeString("en-GB"),
+              timeWib(d),
               show(d.soil_moisture_percent, "%", 0),
+              show(d.soil_moisture_adc, " ADC", 0),
               show(d.soil_temperature_c, " °C"),
               show(d.temperature_c, " °C"),
               d.pump_active ? why(d.pump_reason) : "No",
@@ -435,7 +463,7 @@
       }
 
       let limit = 60;
-      const NUMBERS = ["threshold", "duration_s"];
+      const NUMBERS = ["threshold", "duration_s", "dry_adc", "wet_adc"];
       const TIMES = ["t1", "t2", "t3"];
       const pad = (n) => String(n).padStart(2, "0");
       const toClock = (m) =>

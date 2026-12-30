@@ -1,9 +1,9 @@
 #pragma once
 
 namespace secrets {
-constexpr char kWifiSsid[] = "";
-constexpr char kWifiPassword[] = "";
-constexpr char kServerEndpoint[] = "";  // Example: http://192.168.1.10:3000/api/sensors
-constexpr char kApiKeyHeader[] = "X-API-Key";
-constexpr char kApiKey[] = "";
+constexpr char kWifiSsid[] = "YOUR_WIFI_SSID";
+constexpr char kWifiPassword[] = "YOUR_WIFI_PASSWORD";
+constexpr char kServerEndpoint[] = "http://192.168.1.10:3000/api/data";
+constexpr char kApiKeyHeader[] = "x-api-key";
+constexpr char kApiKey[] = "YOUR_API_KEY";
 }

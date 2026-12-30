@@ -40,13 +40,33 @@ void applySettings(const String &response)
     return;
   }
 
+  const bool hasDryAdc = response.indexOf("\"dry_adc\":") >= 0;
+  const bool hasWetAdc = response.indexOf("\"wet_adc\":") >= 0;
+  const int dryAdc = hasDryAdc
+                         ? readJsonInt(response, "dry_adc",
+                                       config::kMoistureMinValidAdc,
+                                       config::kMoistureMaxValidAdc)
+                         : appState.moistureDryAdc;
+  const int wetAdc = hasWetAdc
+                         ? readJsonInt(response, "wet_adc",
+                                       config::kMoistureMinValidAdc,
+                                       config::kMoistureMaxValidAdc)
+                         : appState.moistureWetAdc;
+  if (dryAdc < 0 || wetAdc < 0 || dryAdc == wetAdc)
+  {
+    Serial.println("Server returned invalid soil moisture calibration; keeping previous values.");
+    return;
+  }
+
   const bool newScheduleMode =
       response.indexOf("\"mode\":\"schedule\"") >= 0;
   const uint32_t newDurationMs = duration * 1000UL;
   const char *keys[3] = {"t1", "t2", "t3"};
   bool changed = newScheduleMode != appState.scheduleMode ||
                  newDurationMs != appState.pumpDurationMs ||
-                 threshold != appState.moistureThreshold;
+                 threshold != appState.moistureThreshold ||
+                 dryAdc != appState.moistureDryAdc ||
+                 wetAdc != appState.moistureWetAdc;
 
   for (int i = 0; i < 3; ++i)
   {
@@ -67,10 +87,14 @@ void applySettings(const String &response)
   appState.scheduleMode = newScheduleMode;
   appState.pumpDurationMs = newDurationMs;
   appState.moistureThreshold = threshold;
+  appState.moistureDryAdc = dryAdc;
+  appState.moistureWetAdc = wetAdc;
 
   preferences.putBool("schedule", appState.scheduleMode);
   preferences.putUInt("duration", appState.pumpDurationMs);
   preferences.putUChar("threshold", appState.moistureThreshold);
+  preferences.putInt("dry_adc", appState.moistureDryAdc);
+  preferences.putInt("wet_adc", appState.moistureWetAdc);
   preferences.putBytes("times", appState.scheduleMinutes,
                        sizeof(appState.scheduleMinutes));
   Serial.println("Settings updated from server.");
@@ -83,6 +107,17 @@ void loadSettings()
   appState.pumpDurationMs = preferences.getUInt("duration", appState.pumpDurationMs);
   appState.moistureThreshold =
       preferences.getUChar("threshold", appState.moistureThreshold);
+  const int dryAdc = preferences.getInt("dry_adc", appState.moistureDryAdc);
+  const int wetAdc = preferences.getInt("wet_adc", appState.moistureWetAdc);
+  if (dryAdc >= config::kMoistureMinValidAdc &&
+      dryAdc <= config::kMoistureMaxValidAdc &&
+      wetAdc >= config::kMoistureMinValidAdc &&
+      wetAdc <= config::kMoistureMaxValidAdc &&
+      dryAdc != wetAdc)
+  {
+    appState.moistureDryAdc = dryAdc;
+    appState.moistureWetAdc = wetAdc;
+  }
   if (preferences.getBytesLength("times") == sizeof(appState.scheduleMinutes))
   {
     preferences.getBytes("times", appState.scheduleMinutes,

@@ -2,7 +2,8 @@ services:
   backend:
     build: ./Backend
     environment:
-      API_KEY: ${API_KEY:-rahasia123}
+      API_KEY: ${API_KEY:?Set API_KEY in the deployment environment}
+      RETENTION_DAYS: ${RETENTION_DAYS:-0}
     volumes:
       - sensor-data:/app/data
     restart: unless-stopped

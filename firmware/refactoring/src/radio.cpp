@@ -8,7 +8,7 @@
 #include "esp_sleep.h"
 
 namespace {
-RF24 radio(17, 16);
+RF24 radio(config::kCePin, config::kCsPin);
 }
 
 void sendWaterplantStatus()

@@ -6,6 +6,8 @@
 
 struct AppState {
   uint8_t moistureThreshold = config::kMoistureThresholdPercent;
+  int moistureDryAdc = config::kMoistureDryAdc;
+  int moistureWetAdc = config::kMoistureWetAdc;
   bool scheduleMode = false;
   int scheduleMinutes[3] = {420, 1020, -1};
   uint32_t scheduleRunMs[3] = {0, 0, 0};
@@ -30,6 +32,7 @@ struct AppState {
   float airPressureHpa = NAN;
   float altitudeM = NAN;
   float soilTemperatureC = NAN;
+  int soilMoistureAdc = -1;
   uint8_t soilMoisturePercent = 0;
   bool soilMoistureReady = false;
 };

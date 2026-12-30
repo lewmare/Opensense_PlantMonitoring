@@ -109,6 +109,7 @@ void readSoilMoisture()
   }
 
   const int moistureAdc = moistureTotal / config::kMoistureSampleCount;
+  appState.soilMoistureAdc = moistureAdc;
 
   if (moistureAdc < config::kMoistureMinValidAdc ||
       moistureAdc > config::kMoistureMaxValidAdc)
@@ -119,8 +120,8 @@ void readSoilMoisture()
   }
 
   const int percent = map(moistureAdc,
-                          config::kMoistureDryAdc,
-                          config::kMoistureWetAdc,
+                          appState.moistureDryAdc,
+                          appState.moistureWetAdc,
                           0,
                           100);
   appState.soilMoisturePercent = static_cast<uint8_t>(constrain(percent, 0, 100));

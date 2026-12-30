@@ -8,7 +8,10 @@ constexpr uint8_t kPumpRelayPin = 15;
 constexpr bool kRelayActiveHigh = true; // Set false for an active-low relay.
 constexpr uint8_t kMoisturePin = 34;
 constexpr uint8_t kSoilTempPin = 32;
+
 constexpr gpio_num_t kIrqPin = GPIO_NUM_33;
+constexpr gpio_num_t kCePin = GPIO_NUM_17;
+constexpr gpio_num_t kCsPin = GPIO_NUM_16;
 
 constexpr uint8_t kXorKey = 0x5A;
 constexpr uint8_t kRadioAddress[6] = "NODE1";

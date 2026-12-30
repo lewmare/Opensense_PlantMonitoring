@@ -29,7 +29,7 @@ void appendJsonFloat(String &json, const char *key, float value)
 String buildSensorPayload()
 {
   String json;
-  json.reserve(192);
+  json.reserve(224);
   json += '{';
   appendJsonFloat(json, "temperature_c", appState.airTemperatureC);
   json += ',';
@@ -39,6 +39,10 @@ String buildSensorPayload()
   json += ",\"soil_moisture_percent\":";
   json += appState.soilMoistureReady
               ? String(appState.soilMoisturePercent)
+              : String("null");
+  json += ",\"soil_moisture_adc\":";
+  json += appState.soilMoistureAdc >= 0
+              ? String(appState.soilMoistureAdc)
               : String("null");
   json += ',';
   appendJsonFloat(json, "soil_temperature_c", appState.soilTemperatureC);
